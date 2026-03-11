@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha Barbie Especial 💖</title>
+    <style>
+        /* --- ESTILO GERAL --- */
+        body {
+            background-color: #fce4ec; /* Rosa Bebê */
+            background-image: radial-gradient(#ff80ab 0.5px, transparent 0.5px);
+            background-size: 20px 20px; /* Pontinhos fofos no fundo */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- CARTÃO CENTRAL --- */
+        .cartao {
+            background: white;
+            padding: 40px;
+            border-radius: 40px;
+            border: 8px double #ff1493; /* Borda dupla estilo Barbie */
+            box-shadow: 0 20px 50px rgba(255, 20, 147, 0.4);
+            text-align: center;
+            z-index: 10;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .barbie-title {
+            color: #ff1493;
+            font-size: 3em;
+            font-family: 'Brush Script MT', cursive;
+            margin: 0;
+            text-shadow: 2px 2px #f8bbd0;
+        }
+
+        .msg-principal {
+            color: #ad1457;
+            font-size: 1.4em;
+            line-height: 1.6;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* --- MENSAGENS ESPALHADAS --- */
+        .msg-fofa {
+            position: absolute;
+            background: #fff;
+            color: #ff1493;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1em;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+            border: 2px solid #ffc1e3;
+            z-index: 5;
+            animation: flutuar 3s infinite ease-in-out alternate;
+        }
+
+        @keyframes flutuar {
+            from { transform: translateY(0) scale(1); }
+            to { transform: translateY(-20px) scale(1.05); }
+        }
+
+        /* Posicionamento das mensagens */
+        .pos1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .pos2 { top: 15%; right: 5%; animation-delay: 0.5s; }
+        .pos3 { bottom: 15%; left: 10%; animation-delay: 1s; }
+        .pos4 { bottom: 10%; right: 8%; animation-delay: 1.5s; }
+        .pos5 { top: 45%; left: 5%; animation-delay: 2s; }
+        .pos6 { top: 50%; right: 3%; animation-delay: 2.5s; }
+        .pos7 { bottom: 40%; right: 10%; animation-delay: 0.8s; }
+
+        /* --- CHUVA DE CORAÇÕES --- */
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 25px;
+            user-select: none;
+            z-index: 1;
+            animation: cair linear infinite;
+        }
+
+        @keyframes cair {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="msg-fofa pos1">Minha Barbie Real! 👑</div>
+    <div class="msg-fofa pos2">Te Amo Infinito! 💖</div>
+    <div class="msg-fofa pos3">Você é Perfeita! ✨</div>
+    <div class="msg-fofa pos4">Meu Porto Seguro ❤️</div>
+    <div class="msg-fofa pos5">Dona do Meu Coração 🥰</div>
+    <div class="msg-fofa pos6">Sempre Juntos! 💑</div>
+    <div class="msg-fofa pos7">Amor da Minha Vida! 🌹</div>
+
+    <div class="cartao">
+        <h1 class="barbie-title">Barbie</h1>
+        <p style="font-size: 2em;">💖✨💕</p>
+        <p class="msg-principal">
+            "Não preciso de um mundo de plástico quando tenho o seu amor real. <br><br>
+            Você é a minha inspiração, minha alegria e a razão do meu sorriso todos os dias!"
+        </p>
+        <p style="color: #ff1493; font-weight: bold; font-size: 1.5em;">Eu Te Amo!</p>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💗';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-50px';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
